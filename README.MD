@@ -639,3 +639,141 @@ The generated images have not yet been integrated into the Day 6/7 classifier, a
 
 ### Next Step
 Begin text intelligence by cleaning product reviews and developing a classical sentiment analysis baseline.
+
+## Day 12 — NLP & Classical Text Processing
+
+### Objective
+Build the first review-analytics module for RetailMind AI using classical NLP techniques. The module converts free-text Amazon product reviews into sentiment signals and identifies terms that are strongly associated with positive and negative reviews.
+
+This module establishes the classical baseline that will be compared with the BERT model in Day 13.
+
+### Dataset
+**Amazon Polarity — Hugging Face**
+
+Expected files:
+- `data/amazon_polarity/train.csv`
+- `data/amazon_polarity/test.csv`
+
+Required CSV columns:
+- `label`
+- `title`
+- `content`
+
+Labels:
+- `0` — Negative
+- `1` — Positive
+
+Export the Hugging Face `amazon_polarity` train and test splits to CSV, retaining these column names. The training script reads local CSV files and does not require the Hugging Face `datasets` library.
+
+### Libraries
+- **NLTK** — text tokenization and English stopword removal.
+- **scikit-learn** — TF-IDF vectorization, Logistic Regression, pipeline, and evaluation.
+- **Python standard library** — CSV reading, text cleanup helpers, serialization, and file handling.
+
+### Implementation
+
+#### 1. Text preprocessing
+The NLTK preprocessing function:
+- Converts text to lowercase.
+- Removes HTML tags and URLs.
+- Removes non-letter noise.
+- Tokenizes text using NLTK's `TreebankWordTokenizer`.
+- Removes English stopwords.
+- Preserves negation terms such as `not`, `no`, `nor`, and `never`, because they can change review sentiment.
+
+#### 2. TF-IDF vectorization
+`TfidfVectorizer` converts cleaned review text into numerical features.
+
+Configuration:
+- Unigrams and bigrams (`ngram_range=(1, 2)`).
+- Maximum vocabulary size: 100,000 features.
+- Minimum document frequency: 2.
+- Sublinear term frequency scaling.
+
+#### 3. Classical sentiment classifier
+A Logistic Regression classifier is trained using the TF-IDF features.
+
+The complete preprocessing, vectorization, and classification steps are stored together in a scikit-learn Pipeline.
+
+#### 4. Evaluation
+The module reports:
+- Accuracy
+- Positive-class precision, recall, and F1-score
+- Per-class precision, recall, and F1-score
+- Confusion matrix
+
+#### 5. Product insight — informative terms
+The trained Logistic Regression coefficients are used to extract:
+- Terms most strongly associated with positive sentiment.
+- Terms most strongly associated with negative sentiment.
+
+These terms provide an initial view of recurring positive and negative product-review themes.
+
+### Model Configuration
+
+| Component | Configuration |
+|---|---|
+| Vectorizer | TF-IDF |
+| N-grams | Unigrams and bigrams |
+| Maximum features | 100,000 |
+| Classifier | Logistic Regression |
+| Maximum iterations | 1,000 |
+| Random state | 42 |
+
+### Running the Module
+
+From the RetailMind repository root:
+
+```bash
+pip install scikit-learn nltk
+python src/day12_classical_nlp.py
+```
+
+The default run samples up to 50,000 training reviews and 10,000 test reviews.
+
+To use a smaller sample:
+
+```bash
+python src/day12_classical_nlp.py --max-train 10000 --max-test 2000
+```
+
+To use all rows in both CSV files:
+
+```bash
+python src/day12_classical_nlp.py --max-train 0 --max-test 0
+```
+
+The script downloads the NLTK English stopwords corpus if it is not already available.
+
+### Saved Artifacts
+
+- `models/day12_classical_sentiment.pkl` — fitted TF-IDF and Logistic Regression pipeline.
+- `outputs/day12/evaluation_metrics.txt` — classification metrics and confusion matrix.
+- `outputs/day12/informative_terms.txt` — most informative positive and negative terms.
+
+### Key Learning
+- Text cleaning and normalization.
+- Tokenization and stopword removal.
+- Bag-of-words concepts and TF-IDF weighting.
+- Unigrams and bigrams.
+- Logistic Regression for sentiment classification.
+- Confusion matrix and classification metrics.
+- Interpreting model coefficients for product-review insights.
+
+### Integration with Day 13
+The saved classical pipeline and its held-out evaluation provide the baseline for the next increment, which fine-tunes BERT for review sentiment and support-ticket routing.
+
+For a fair comparison, evaluate BERT and the classical model on the same held-out reviews and compare accuracy, macro F1, per-class results, and computational cost.
+
+### Results
+
+Fill in this section after running the script:
+
+| Metric | Day 12 TF-IDF + Logistic Regression |
+|---|---:|
+| Accuracy | Pending run |
+| Positive precision | Pending run |
+| Positive recall | Pending run |
+| Positive F1-score | Pending run |
+
+Do not enter estimated or assumed metrics; use the actual output from `evaluation_metrics.txt`.
