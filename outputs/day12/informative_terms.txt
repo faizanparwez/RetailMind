@@ -1,0 +1,45 @@
+MOST INFORMATIVE TERMS FOR POSITIVE SENTIMENT
+=======================================================
+great                          coefficient: 6.8147
+love                           coefficient: 3.5867
+best                           coefficient: 3.5253
+excellent                      coefficient: 3.4082
+easy                           coefficient: 3.3513
+well                           coefficient: 2.8403
+awesome                        coefficient: 2.8399
+good                           coefficient: 2.8141
+fun                            coefficient: 2.5198
+perfect                        coefficient: 2.4723
+wonderful                      coefficient: 2.3886
+amazing                        coefficient: 2.2476
+works                          coefficient: 1.9321
+fantastic                      coefficient: 1.9045
+enjoyed                        coefficient: 1.8745
+beautiful                      coefficient: 1.8646
+nice                           coefficient: 1.8388
+price                          coefficient: 1.7369
+must                           coefficient: 1.6868
+favorite                       coefficient: 1.6718
+
+MOST INFORMATIVE TERMS FOR NEGATIVE SENTIMENT
+=======================================================
+not                            coefficient: -6.7721
+n't                            coefficient: -3.7597
+money                          coefficient: -3.0478
+disappointed                   coefficient: -3.0466
+worst                          coefficient: -3.0189
+boring                         coefficient: -2.9047
+bad                            coefficient: -2.8575
+poor                           coefficient: -2.6681
+waste                          coefficient: -2.6499
+terrible                       coefficient: -2.5408
+no                             coefficient: -2.5151
+would                          coefficient: -2.4827
+horrible                       coefficient: -2.3705
+disappointing                  coefficient: -2.0837
+disappointment                 coefficient: -2.0472
+nothing                        coefficient: -2.0374
+buy                            coefficient: -1.8570
+even                           coefficient: -1.7676
+ok                             coefficient: -1.7421
+awful                          coefficient: -1.7212

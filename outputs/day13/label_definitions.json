@@ -1,0 +1,14 @@
+{
+  "sentiment": {
+    "0": "negative",
+    "1": "positive"
+  },
+  "ticket_routing": {
+    "0": "delivery",
+    "1": "refund_return",
+    "2": "product_quality",
+    "3": "account_payment",
+    "4": "general_support"
+  },
+  "ticket_labeling_method": "Keyword-based weak supervision applied to Amazon review text"
+}

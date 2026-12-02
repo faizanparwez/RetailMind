@@ -1,0 +1,20 @@
+DAY 12 — CLASSICAL SENTIMENT BASELINE
+================================================
+Accuracy:  0.8420
+Precision: 0.8406 (positive class)
+Recall:    0.8440 (positive class)
+F1-score:  0.8423 (positive class)
+
+Classification report:
+              precision    recall  f1-score   support
+
+    negative       0.84      0.84      0.84       500
+    positive       0.84      0.84      0.84       500
+
+    accuracy                           0.84      1000
+   macro avg       0.84      0.84      0.84      1000
+weighted avg       0.84      0.84      0.84      1000
+
+Confusion matrix (rows=true, columns=predicted):
+[[420  80]
+ [ 78 422]]
