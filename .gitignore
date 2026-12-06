@@ -24,3 +24,6 @@ models/day13_bert_ticket_router/
 
 # Day 18 vector store artifacts
 models/day18_vector_store/
+
+
+.env

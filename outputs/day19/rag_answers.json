@@ -1,0 +1,74 @@
+[
+  {
+    "question": "What is the return policy?",
+    "answer": "Unused items can be returned within 30 days with proof of purchase. Refunds are processed within 5-7 business days ([returns.txt]).",
+    "sources": [
+      {
+        "source": "returns.txt",
+        "text": "Returns: Unused items can be returned within 30 days with proof of purchase. Refunds are processed within 5-7 business days."
+      },
+      {
+        "source": "catalog",
+        "text": "Product 5560: Reebok Men Sport Revesable Black Green Jacket. Category: Apparel, Topwear. Type: Jackets. Color: Green. Season: Summer. Usage: Sports."
+      },
+      {
+        "source": "catalog",
+        "text": "Product 26784: Reebok Men Reeplay Perfume & Deodorant Set. Category: Personal Care, Fragrance. Type: Fragrance Gift Set. Color: Red. Season: Spring. Usage: Casual."
+      }
+    ]
+  },
+  {
+    "question": "How long does shipping take?",
+    "answer": "Standard delivery takes 3-5 business days, and express delivery takes 1-2 days [shipping.txt].",
+    "sources": [
+      {
+        "source": "shipping.txt",
+        "text": "Shipping: Standard delivery takes 3-5 business days. Express delivery takes 1-2 days. Free shipping on orders over ."
+      },
+      {
+        "source": "returns.txt",
+        "text": "Returns: Unused items can be returned within 30 days with proof of purchase. Refunds are processed within 5-7 business days."
+      },
+      {
+        "source": "catalog",
+        "text": "Product 49074: Deborah 7 Days Long Nail Polish 838. Category: Personal Care, Nails. Type: Nail Polish. Color: Magenta. Season: Spring. Usage: NA."
+      }
+    ]
+  },
+  {
+    "question": "Find a blue casual shirt.",
+    "answer": "Here are the blue casual shirts available:\n- Product 41589 ([catalog] Product 41589)\n- Product 41588 ([catalog] Product 41588)\n- Product 41599 ([catalog] Product 41599)",
+    "sources": [
+      {
+        "source": "catalog",
+        "text": "Product 41589: Basics Men Blue Shirt. Category: Apparel, Topwear. Type: Shirts. Color: Blue. Season: Summer. Usage: Casual."
+      },
+      {
+        "source": "catalog",
+        "text": "Product 41588: Basics Men Blue Shirt. Category: Apparel, Topwear. Type: Shirts. Color: Blue. Season: Summer. Usage: Casual."
+      },
+      {
+        "source": "catalog",
+        "text": "Product 41599: Basics Men Blue Shirt. Category: Apparel, Topwear. Type: Shirts. Color: Blue. Season: Summer. Usage: Casual."
+      }
+    ]
+  },
+  {
+    "question": "What is the refund processing time?",
+    "answer": "Refunds are processed within 5-7 business days ([returns.txt]).",
+    "sources": [
+      {
+        "source": "returns.txt",
+        "text": "Returns: Unused items can be returned within 30 days with proof of purchase. Refunds are processed within 5-7 business days."
+      },
+      {
+        "source": "shipping.txt",
+        "text": "Shipping: Standard delivery takes 3-5 business days. Express delivery takes 1-2 days. Free shipping on orders over ."
+      },
+      {
+        "source": "catalog",
+        "text": "Product 49075: Deborah 7 Days Long Nail Polish 839. Category: Personal Care, Nails. Type: Nail Polish. Color: Purple. Season: Spring. Usage: NA."
+      }
+    ]
+  }
+]

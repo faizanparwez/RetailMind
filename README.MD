@@ -1311,3 +1311,45 @@ python src/day18_rag_foundations.py
 ### Status
 Implementation created and run successfully.
 
+## Day 19 — RAG Pipeline: Grounded Q&A
+
+### Objective
+Answer customer and staff questions with retrieval-grounded LLM responses. Grounding reduces hallucination and provides source-backed answers.
+
+### Main File
+`src/day19_rag_grounded_qa.py`
+
+### Libraries
+- LangChain
+- LLM API (Gemini via langchain-google-genai)
+- FAISS
+
+### Features
+1. Loads the Day-18 FAISS vector store and wraps it as a LangChain retriever (top-3).
+2. Builds a RAG chain: retrieve -> format context -> prompt -> Gemini LLM -> answer.
+3. Prompt instructs the LLM to answer only from retrieved context and cite sources.
+4. Returns answers with supporting passages for verification.
+5. Tests on real customer/staff questions; reports "don't know" when context is missing.
+
+### Run
+```
+python src/day19_rag_grounded_qa.py
+```
+
+### Outputs
+- `outputs/day19/rag_answers.json`
+
+### Key Learning
+- Retrieval-augmented generation (RAG)
+- Grounded prompting to reduce hallucination
+- Source citation for verifiable answers
+- Replacing ungrounded chatbots with RAG assistants
+
+### Status
+Implementation created. Requires Gemini API key and Day-18 vector store.
+
+## Notes
+- Do not commit datasets, large model weights, or generated files.
+- Keep `.gitignore` exclusions for data and model artifacts.
+- Work incrementally; preserve existing day implementations.
+
