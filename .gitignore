@@ -17,3 +17,10 @@ __pycache__/
 # Virtual environments
 .venv/
 venv/
+
+# Day 13 BERT model weights
+models/day13_bert_sentiment/
+models/day13_bert_ticket_router/
+
+# Day 18 vector store artifacts
+models/day18_vector_store/

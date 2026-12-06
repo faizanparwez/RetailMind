@@ -1,0 +1,17 @@
+Day 1 - Customer Churn Prediction
+Day 2 - Model Comparison
+Day 3 - Hyperparameter Tuning and Bias-Variance Analysis
+Day 4 - Feature Engineering and Ensemble Learning
+Day 5 - Neural Networks and Artificial Neural Networks
+Day 6 - CNN Image Classification
+Day 7 - Transfer Learning and Object Detection
+Day 8 - Segmentation and End-to-End Computer Vision
+Day 9 - RNN and LSTM Demand Forecasting
+Day 10 - Seq2Seq and Attention Demand Forecasting
+Day 11 - GANs and VAEs for Synthetic Fashion Image Augmentation
+Day 12 - Classical NLP and Sentiment Analysis
+Day 13 - Transformers and BERT Text Intelligence
+Day 14 - LLM Review Summarization and Store Assistant
+Day 15 - Generative AI Marketing Imagery
+Day 16 - Product Image Variations and Promotional Video
+Day 18 - RAG Foundations: Vector DB

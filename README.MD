@@ -640,140 +640,674 @@ The generated images have not yet been integrated into the Day 6/7 classifier, a
 ### Next Step
 Begin text intelligence by cleaning product reviews and developing a classical sentiment analysis baseline.
 
-## Day 12 — NLP & Classical Text Processing
+## Day 12 — Classical NLP & Sentiment Analysis
 
 ### Objective
-Build the first review-analytics module for RetailMind AI using classical NLP techniques. The module converts free-text Amazon product reviews into sentiment signals and identifies terms that are strongly associated with positive and negative reviews.
-
-This module establishes the classical baseline that will be compared with the BERT model in Day 13.
+Build a classical NLP sentiment analysis module using NLTK, TF-IDF and Logistic Regression. The module classifies Amazon product reviews as positive or negative.
 
 ### Dataset
-**Amazon Polarity — Hugging Face**
 
-Expected files:
-- `data/amazon_polarity/train.csv`
-- `data/amazon_polarity/test.csv`
+**Amazon Polarity**
 
-Required CSV columns:
-- `label`
-- `title`
-- `content`
+The original dataset contains approximately 3.6 million training reviews and 400,000 test reviews.
 
-Labels:
-- `0` — Negative
-- `1` — Positive
+For this increment, a smaller balanced sample was used to reduce training time and computational requirements.
 
-Export the Hugging Face `amazon_polarity` train and test splits to CSV, retaining these column names. The training script reads local CSV files and does not require the Hugging Face `datasets` library.
+| Split | Negative | Positive | Total |
+|---|---:|---:|---:|
+| Training | 2,500 | 2,500 | 5,000 |
+| Testing | 500 | 500 | 1,000 |
+| **Total** | **3,000** | **3,000** | **6,000** |
 
-### Libraries
-- **NLTK** — text tokenization and English stopword removal.
-- **scikit-learn** — TF-IDF vectorization, Logistic Regression, pipeline, and evaluation.
-- **Python standard library** — CSV reading, text cleanup helpers, serialization, and file handling.
+**Dataset note:** These results are based on the sampled dataset, not the complete Amazon Polarity dataset. The model can be retrained on a larger sample in the future if required.
 
-### Implementation
+### Techniques Implemented
 
-#### 1. Text preprocessing
-The NLTK preprocessing function:
-- Converts text to lowercase.
-- Removes HTML tags and URLs.
-- Removes non-letter noise.
-- Tokenizes text using NLTK's `TreebankWordTokenizer`.
-- Removes English stopwords.
-- Preserves negation terms such as `not`, `no`, `nor`, and `never`, because they can change review sentiment.
+- Text cleaning and normalization
+- HTML tag and URL removal
+- NLTK tokenization
+- English stopword removal, preserving important negation words
+- TF-IDF feature extraction with unigrams and bigrams
+- Logistic Regression classification
+- Positive and negative sentiment prediction
+- Classification report and confusion matrix
+- Extraction of the most informative positive and negative terms
+- Model persistence using Pickle
 
-#### 2. TF-IDF vectorization
-`TfidfVectorizer` converts cleaned review text into numerical features.
+### Model Performance
 
-Configuration:
-- Unigrams and bigrams (`ngram_range=(1, 2)`).
-- Maximum vocabulary size: 100,000 features.
-- Minimum document frequency: 2.
-- Sublinear term frequency scaling.
+**TF-IDF + Logistic Regression**
 
-#### 3. Classical sentiment classifier
-A Logistic Regression classifier is trained using the TF-IDF features.
+| Metric | Result |
+|---|---:|
+| Accuracy | 84.20% |
+| Precision (Positive) | 84.06% |
+| Recall (Positive) | 84.40% |
+| F1-score (Positive) | 84.23% |
+| Macro F1-score | 84.00% |
 
-The complete preprocessing, vectorization, and classification steps are stored together in a scikit-learn Pipeline.
+### Classification Report
 
-#### 4. Evaluation
-The module reports:
-- Accuracy
-- Positive-class precision, recall, and F1-score
-- Per-class precision, recall, and F1-score
-- Confusion matrix
+| Class | Precision | Recall | F1-score | Support |
+|---|---:|---:|---:|---:|
+| Negative | 0.84 | 0.84 | 0.84 | 500 |
+| Positive | 0.84 | 0.84 | 0.84 | 500 |
 
-#### 5. Product insight — informative terms
-The trained Logistic Regression coefficients are used to extract:
-- Terms most strongly associated with positive sentiment.
-- Terms most strongly associated with negative sentiment.
+### Confusion Matrix
 
-These terms provide an initial view of recurring positive and negative product-review themes.
+Rows represent actual labels; columns represent predicted labels.
 
-### Model Configuration
+| | Predicted Negative | Predicted Positive |
+|---|---:|---:|
+| Actual Negative | 420 | 80 |
+| Actual Positive | 78 | 422 |
 
-| Component | Configuration |
-|---|---|
-| Vectorizer | TF-IDF |
-| N-grams | Unigrams and bigrams |
-| Maximum features | 100,000 |
-| Classifier | Logistic Regression |
-| Maximum iterations | 1,000 |
-| Random state | 42 |
+### Informative Terms
 
-### Running the Module
+**Positive sentiment:**  
+great, love, best, excellent, easy, well, awesome, good, fun, perfect
 
-From the RetailMind repository root:
-
-```bash
-pip install scikit-learn nltk
-python src/day12_classical_nlp.py
-```
-
-The default run samples up to 50,000 training reviews and 10,000 test reviews.
-
-To use a smaller sample:
-
-```bash
-python src/day12_classical_nlp.py --max-train 10000 --max-test 2000
-```
-
-To use all rows in both CSV files:
-
-```bash
-python src/day12_classical_nlp.py --max-train 0 --max-test 0
-```
-
-The script downloads the NLTK English stopwords corpus if it is not already available.
+**Negative sentiment:**  
+not, n't, money, disappointed, worst, boring, bad, poor, waste, terrible
 
 ### Saved Artifacts
 
-- `models/day12_classical_sentiment.pkl` — fitted TF-IDF and Logistic Regression pipeline.
-- `outputs/day12/evaluation_metrics.txt` — classification metrics and confusion matrix.
-- `outputs/day12/informative_terms.txt` — most informative positive and negative terms.
+- `models/day12_classical_sentiment.pkl`
+- `outputs/day12/evaluation_metrics.txt`
+- `outputs/day12/informative_terms.txt`
+
+### Example Prediction
+
+The model successfully predicted a sample review as positive:
+
+- Predicted sentiment: Positive
+- Negative probability: 19.04%
+- Positive probability: 80.96%
+
+### Day 12 Conclusion
+
+The classical NLP sentiment analysis module was successfully implemented using TF-IDF and Logistic Regression, achieving **84.20% accuracy** on a balanced test sample of 1,000 reviews.
+
+This model serves as the classical NLP baseline for Day 13, where a BERT-based sentiment classifier will be evaluated against it using comparable training and testing data.
+
+The current model is retained as the Day 12 baseline rather than being replaced by the upcoming transformer model.
+
+
+Day 13 — Transformers & BERT: Text Intelligence
+Objective
+Upgrade RetailMind's text understanding by fine-tuning a pretrained BERT model for review sentiment and support-ticket routing. Compare the BERT sentiment model against the Day 12 TF-IDF + Logistic Regression baseline.
+Dataset
+Uses the existing Amazon Polarity CSV files:
+- data/amazon_polarity/train.csv
+- data/amazon_polarity/test.csv
+Required columns: label, title, content.
+
+Labels: 0 = negative, 1 = positive.
+
+The current local dataset contains 5,000 training reviews and 1,000 test reviews. Day 13 defaults to loading all available rows, so it uses the same dataset split as the completed Day 12 run. The sentiment comparison evaluates both models on the same test review texts.
+Libraries
+- Hugging Face Transformers
+- PyTorch (backend for model training and inference)
+- Python standard library for CSV handling, metrics, timing, and JSON output
+- Existing Day 12 dependencies (scikit-learn and NLTK) are needed only to unpickle and run the saved Day 12 baseline during comparison; they are not used to train the Day 13 BERT models.
+Implementation
+1. BERT sentiment classification
+- Loads bert-base-uncased and its pretrained tokenizer.
+- Tokenizes review title + content with truncation and a maximum sequence length of 128.
+- Fine-tunes a two-class sequence-classification head for negative/positive sentiment.
+- Reports accuracy, macro precision, macro recall, macro F1, per-class metrics, training time, and inference time.
+2. Day 12 baseline comparison
+- Loads models/day12_classical_sentiment.pkl.
+- Evaluates the saved TF-IDF + Logistic Regression pipeline on the exact same held-out test reviews used for BERT.
+- Reports metric differences as BERT - Day 12.
+- Does not assume BERT is better: the results determine whether the accuracy/F1 lift justifies its additional computational cost.
+3. Support-ticket routing
+Reviews are reframed as support requests and assigned one of five weak labels using transparent keyword rules:
+ID	Category
+0	delivery
+1	refund_return
+2	product_quality
+3	account_payment
+4	general_support
+
+
+A separate BERT sequence-classification model is fine-tuned for these five categories. The original Amazon train/test split is preserved when deriving ticket examples.
+
+Important limitation: ticket categories are inferred from keywords, not human-annotated support tickets. The reported scores measure how well the model learns to reproduce these weak labels; they are not a reliable estimate of performance on real customer-support tickets. A future increment should use human-labelled ticket data.
+Files
+File	Purpose
+src/day13_bert_text_intelligence.py	Day 13 training, evaluation, comparison, and prediction helper
+models/day13_bert_sentiment/	Fine-tuned BERT sentiment model and tokenizer
+models/day13_bert_ticket_router/	Fine-tuned BERT ticket-routing model and tokenizer
+outputs/day13/evaluation_results.json	Sentiment and ticket-routing evaluation
+outputs/day13/model_comparison.json	Day 12 vs Day 13 sentiment comparison
+outputs/day13/label_definitions.json	Sentiment and ticket label mappings
+
+
+Day 12 model and output files remain unchanged.
+Installation
+From the repository root:
+pip install torch transformers
+Your Day 12 environment should already have scikit-learn and nltk. They must remain installed for the baseline comparison because the saved Day 12 pipeline contains an NLTK preprocessing function. If setting up a fresh environment, also install them with pip install scikit-learn nltk.
+
+Install a PyTorch build appropriate for your machine from the official PyTorch installation selector if the normal command does not work with your Python version or hardware. The first run also needs internet access to download bert-base-uncased from Hugging Face.
+Run
+Run both BERT tasks:
+python src/day13_bert_text_intelligence.py
+Run sentiment only (recommended first run):
+python src/day13_bert_text_intelligence.py --task sentiment
+Run ticket routing only:
+python src/day13_bert_text_intelligence.py --task tickets
+A smaller, faster test run:
+python src/day13_bert_text_intelligence.py --epochs 1 --batch-size 8 --max-train 1000 --max-test 300
+Use all CSV rows explicitly:
+python src/day13_bert_text_intelligence.py --max-train 0 --max-test 0
+The default uses all rows. On CPU, BERT fine-tuning can take a long time. Start with the sentiment-only run if you want to verify the environment before training both models.
+Prediction helper
+After training, predict_sentiment() can be imported from the script:
+from src.day13_bert_text_intelligence import predict_sentiment
+
+result = predict_sentiment("The product arrived quickly and works really well.")
+print(result)
+Results
+Fill in this section after the actual Day 13 run. Do not invent metrics or claim BERT lift before reading outputs/day13/model_comparison.json.
+Metric	Day 12 TF-IDF + Logistic Regression	Day 13 BERT
+Accuracy	0.8420 (existing Day 12 run)	Pending run
+Macro precision	Pending exact recomputation	Pending run
+Macro recall	Pending exact recomputation	Pending run
+Macro F1	Pending exact recomputation	Pending run
+Training time	Existing run not recorded	Pending run
+Test inference time	Pending recomputation	Pending run
+
+
+The existing Day 12 accuracy is 84.20% on the current 1,000-review test sample. Day 13 recomputes the Day 12 baseline metrics from the saved model on the exact test rows, so use the generated comparison JSON as the definitive apples-to-apples table. Do not treat the existing rounded README figure as a substitute for that recomputation.
+
+
+# Day 13 — Transformers & BERT: Text Intelligence
+
+## Objective
+
+Upgrade RetailMind's text understanding by fine-tuning a pretrained BERT model for review sentiment and support-ticket routing. Compare the BERT sentiment model against the Day 12 TF-IDF + Logistic Regression baseline.
+
+## Dataset
+
+Uses the existing Amazon Polarity CSV files:
+
+- `data/amazon_polarity/train.csv`
+- `data/amazon_polarity/test.csv`
+
+Required columns: `label`, `title`, `content`.
+
+Labels: `0 = negative`, `1 = positive`.
+
+The current local dataset contains 5,000 training reviews and 1,000 test reviews. Day 13 defaults to loading all available rows, so it uses the same dataset split as the completed Day 12 run. The sentiment comparison evaluates both models on the same test review texts.
+
+## Libraries
+
+- Hugging Face Transformers
+- PyTorch (backend for model training and inference)
+- Python standard library for CSV handling, metrics, timing, and JSON output
+- Existing Day 12 dependencies (scikit-learn and NLTK) are needed only to unpickle and run the saved Day 12 baseline during comparison; they are not used to train the Day 13 BERT models.
+
+## Implementation
+
+### 1. BERT sentiment classification
+
+- Loads `bert-base-uncased` and its pretrained tokenizer.
+- Tokenizes review title + content with truncation and a maximum sequence length of 128.
+- Fine-tunes a two-class sequence-classification head for negative/positive sentiment.
+- Reports accuracy, macro precision, macro recall, macro F1, per-class metrics, training time, and inference time.
+
+### 2. Day 12 baseline comparison
+
+- Loads `models/day12_classical_sentiment.pkl`.
+- Evaluates the saved TF-IDF + Logistic Regression pipeline on the exact same held-out test reviews used for BERT.
+- Reports metric differences as `BERT - Day 12`.
+- Does not assume BERT is better: the results determine whether the accuracy/F1 lift justifies its additional computational cost.
+
+### 3. Support-ticket routing
+
+Reviews are reframed as support requests and assigned one of five weak labels using transparent keyword rules:
+
+| ID | Category |
+|---:|---|
+| 0 | delivery |
+| 1 | refund_return |
+| 2 | product_quality |
+| 3 | account_payment |
+| 4 | general_support |
+
+A separate BERT sequence-classification model is fine-tuned for these five categories. The original Amazon train/test split is preserved when deriving ticket examples.
+
+**Important limitation:** Ticket categories are inferred from keywords, not human-annotated support tickets. The reported scores measure how well the model learns to reproduce these weak labels; they are not a reliable estimate of performance on real customer-support tickets. A future increment should use human-labelled ticket data.
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `src/day13_bert_text_intelligence.py` | Day 13 training, evaluation, comparison, and prediction helper |
+| `models/day13_bert_sentiment/` | Fine-tuned BERT sentiment model and tokenizer |
+| `models/day13_bert_ticket_router/` | Fine-tuned BERT ticket-routing model and tokenizer |
+| `outputs/day13/evaluation_results.json` | Sentiment and ticket-routing evaluation |
+| `outputs/day13/model_comparison.json` | Day 12 vs Day 13 sentiment comparison |
+| `outputs/day13/label_definitions.json` | Sentiment and ticket label mappings |
+
+Day 12 model and output files remain unchanged.
+
+## Installation
+
+From the repository root:
+
+```bash
+pip install torch transformers
+```
+
+Your Day 12 environment should already have `scikit-learn` and `nltk`. They must remain installed for the baseline comparison because the saved Day 12 pipeline contains an NLTK preprocessing function. If setting up a fresh environment, also install them with:
+
+```bash
+pip install scikit-learn nltk
+```
+
+Install a PyTorch build appropriate for your machine from the official PyTorch installation selector if the normal command does not work with your Python version or hardware. The first run also needs internet access to download `bert-base-uncased` from Hugging Face.
+
+## Run
+
+Run both BERT tasks:
+
+```bash
+python src/day13_bert_text_intelligence.py
+```
+
+Run sentiment only:
+
+```bash
+python src/day13_bert_text_intelligence.py --task sentiment
+```
+
+Run ticket routing only:
+
+```bash
+python src/day13_bert_text_intelligence.py --task tickets
+```
+
+A smaller, faster test run:
+
+```bash
+python src/day13_bert_text_intelligence.py --epochs 1 --batch-size 8 --max-train 1000 --max-test 300
+```
+
+Use all CSV rows explicitly:
+
+```bash
+python src/day13_bert_text_intelligence.py --max-train 0 --max-test 0
+```
+
+The default uses all rows. On CPU, BERT fine-tuning can take a long time. Start with the sentiment-only run if you want to verify the environment before training both models.
+
+## Prediction helper
+
+After training, `predict_sentiment()` can be imported from the script:
+
+```python
+from src.day13_bert_text_intelligence import predict_sentiment
+
+result = predict_sentiment("The product arrived quickly and works really well.")
+print(result)
+```
+
+## Results
+
+### 1. Sentiment classification — Day 12 vs Day 13
+
+Both models were evaluated on the same 1,000 Amazon review test examples, with 500 negative and 500 positive reviews.
+
+**Overall comparison**
+
+| Metric | Day 12 TF-IDF + Logistic Regression | Day 13 BERT | Improvement |
+|---|---:|---:|---:|
+| Accuracy | 0.8420 | 0.9360 | +0.0940 |
+| Macro precision | 0.8420 | 0.9363 | +0.0943 |
+| Macro recall | 0.8420 | 0.9360 | +0.0940 |
+| Macro F1 | 0.8420 | 0.9360 | +0.0940 |
+| Test inference time | 0.193 seconds | 57.256 seconds | BERT is slower |
+
+**BERT per-class performance**
+
+| Sentiment | Precision | Recall | F1-score | Support |
+|---|---:|---:|---:|---:|
+| Negative | 0.9467 | 0.9240 | 0.9352 | 500 |
+| Positive | 0.9258 | 0.9480 | 0.9368 | 500 |
+
+**Key observations**
+
+- BERT achieved 93.60% accuracy compared with 84.20% for the Day 12 classical baseline.
+- Accuracy improved by 9.40 percentage points.
+- Macro F1 improved from 0.8420 to 0.9360, showing a substantial improvement across both sentiment classes.
+- BERT achieved strong performance for both negative and positive reviews.
+- The error rate decreased from 15.8% to 6.4%, representing approximately 59.49% relative error reduction.
+- BERT required 57.256 seconds to run inference on the 1,000 test reviews, compared with 0.193 seconds for the classical model.
+- On this CPU evaluation, BERT inference was approximately 297 times slower than the TF-IDF baseline.
+
+**Conclusion:** BERT delivered a substantial sentiment-classification improvement on this dataset. However, its significantly higher inference cost is an important trade-off. The classical model remains attractive for lightweight, low-latency applications, while BERT is useful when improved classification quality justifies additional computational resources.
+
+Training time was not recorded in the supplied comparison results.
+
+### 2. Support-ticket routing — BERT
+
+The BERT-based support-ticket classifier was fine-tuned on Amazon review text using five ticket categories.
+
+**Evaluation results**
+
+| Metric | Score |
+|---|---:|
+| Accuracy | 89.20% |
+| Macro precision | 87.54% |
+| Macro recall | 63.11% |
+| Macro F1-score | 69.09% |
+| Test examples | 1,000 |
+| Inference time | 464.393 seconds |
+
+**Per-class performance**
+
+| Ticket category | Precision | Recall | F1-score | Support |
+|---|---:|---:|---:|---:|
+| Delivery | 0.9130 | 0.3853 | 0.5419 | 109 |
+| Refund/Return | 0.9778 | 0.7458 | 0.8462 | 59 |
+| Product Quality | 0.8462 | 0.8627 | 0.8544 | 51 |
+| Account/Payment | 0.7500 | 0.1667 | 0.2727 | 18 |
+| General Support | 0.8898 | 0.9948 | 0.9394 | 763 |
+
+**Observations**
+
+- The model achieved 89.20% overall accuracy.
+- General support achieved the highest F1-score (0.9394).
+- Product quality and refund/return achieved relatively strong classification performance.
+- Delivery and account/payment had comparatively low recall, meaning many examples from these categories were missed.
+- The dataset is heavily imbalanced, with general support representing 76.3% of test examples. This explains why accuracy is considerably higher than macro F1.
+- Inference on the 1,000 test examples took approximately 464.393 seconds.
+
+**Important limitation:** Ticket categories were generated using keyword-based weak labeling rather than manually verified human annotations. Therefore, these metrics measure agreement with the automatically generated labels, not verified real-world support-ticket classification accuracy.
+
+## Conclusion
+
+Day 13 successfully introduced transformer-based NLP into RetailMind using pretrained BERT.
+
+The increment includes:
+
+- Fine-tuned BERT sentiment classification.
+- Comparison against the existing Day 12 TF-IDF + Logistic Regression baseline.
+- A separate five-class BERT support-ticket routing model.
+- Evaluation metrics, per-class performance analysis, and inference timing.
+- Saved models and reusable prediction functionality.
+
+The sentiment experiment showed that BERT improved accuracy from 84.20% to 93.60%, with a 9.40 percentage-point improvement and a 59.49% relative reduction in classification errors.
+
+However, BERT inference was approximately 297 times slower than the classical baseline on the tested CPU. This demonstrates the trade-off between classification quality and computational efficiency.
+
+The ticket-routing experiment achieved 89.20% accuracy, but class imbalance and automatically generated labels limit how confidently these results can be applied to real customer-support systems.
+
+## Git
+
+```bash
+git add src/day13_bert_text_intelligence.py README.md
+
+# If keeping the standalone notes file:
+git add README_Day13_BERT.md
+
+git commit -m "Add Day 13 BERT text intelligence"
+git push
+```
+
+Do not commit downloaded dataset files or large model-weight folders unless the project instructions explicitly require them. Keep the existing `.gitignore` exclusions for data and generated model artifacts.
+
+
+## Day 14 — LLM Review Summarization and Store Assistant
+
+### Objective
+Use a large language model (Gemini) to summarize product reviews and answer store policy questions from grounded store information.
+
+### Main File
+`src/day14_llm_assistant.py`
+
+### Features
+1. Reads the first 80 reviews from the Amazon Polarity dataset (`data/amazon-reviews/train.csv`).
+2. Asks Gemini to summarize main review themes without inventing details.
+3. Saves the summary to `reports/day14_review_summaries.json`.
+4. Loads optional store information from `data/product_policy.txt`, otherwise uses a built-in example.
+5. Answers two store questions using only the provided store information, suggesting support contact when information is missing.
+
+### Technologies
+- Python
+- Gemini API (OpenAI-compatible chat completions endpoint)
+- `python-dotenv`
+
+### Configuration
+Create a `.env` file at the project root:
+```
+GEMINI_API_KEY=your_key
+GEMINI_MODEL=gemini-2.5-flash
+```
+
+### Run
+```
+python src/day14_llm_assistant.py
+```
+
+### Outputs
+- `reports/day14_review_summaries.json`
 
 ### Key Learning
-- Text cleaning and normalization.
-- Tokenization and stopword removal.
-- Bag-of-words concepts and TF-IDF weighting.
-- Unigrams and bigrams.
-- Logistic Regression for sentiment classification.
-- Confusion matrix and classification metrics.
-- Interpreting model coefficients for product-review insights.
+- LLM-based review summarization
+- Grounded question answering with store information
+- Environment-based API key management
 
-### Integration with Day 13
-The saved classical pipeline and its held-out evaluation provide the baseline for the next increment, which fine-tunes BERT for review sentiment and support-ticket routing.
+### Status
+Implementation created. Requires a valid Gemini API key and network access.
 
-For a fair comparison, evaluate BERT and the classical model on the same held-out reviews and compare accuracy, macro F1, per-class results, and computational cost.
+---
 
-### Results
+## Day 15 — Generative AI Marketing Imagery
 
-Fill in this section after running the script:
+### Objective
+Generate a product marketing image using Stable Diffusion.
 
-| Metric | Day 12 TF-IDF + Logistic Regression |
-|---|---:|
-| Accuracy | Pending run |
-| Positive precision | Pending run |
-| Positive recall | Pending run |
-| Positive F1-score | Pending run |
+### Main File
+`src/day15_marketing_imagery.py`
 
-Do not enter estimated or assumed metrics; use the actual output from `evaluation_metrics.txt`.
+### Features
+1. Defines a marketing prompt for a cotton canvas tote bag at a sunlit city market.
+2. Loads Stable Diffusion v1.5 (first run downloads from Hugging Face).
+3. Uses GPU when available, otherwise CPU.
+4. Generates an image with a fixed seed (42) for reproducibility.
+5. Saves the image to `reports/day15_marketing/tote.png`.
+
+### Technologies
+- Python
+- PyTorch
+- Hugging Face Diffusers (Stable Diffusion v1.5)
+- PIL
+
+### Run
+```
+python src/day15_marketing_imagery.py
+```
+
+### Outputs
+- `reports/day15_marketing/tote.png`
+
+### Key Learning
+- Text-to-image generation with diffusion models
+- Device-aware model loading
+- Reproducible image generation via seeding
+
+### Status
+Implementation created. First run requires internet access to download the model.
+
+---
+
+## Day 16 — Product Image Variations and Promotional Video
+
+### Objective
+Create product image variations and a short promotional video using Stable Diffusion img2img.
+
+### Main File
+`src/day16_image_variations_video.py`
+
+### Features
+1. Loads a source fashion product image (`data/fashion-product-images-small/images/15970.jpg`).
+2. Resizes it to 512×512.
+3. Loads Stable Diffusion v1.5 img2img pipeline.
+4. Generates two variations at strengths 0.3 and 0.5.
+5. Saves each variation as `variation_1.png` and `variation_2.png`.
+6. Fades between images to produce a short MP4 (`promo_clip.mp4`) at 12 fps.
+
+### Technologies
+- Python
+- PyTorch
+- Hugging Face Diffusers (StableDiffusionImg2ImgPipeline)
+- PIL
+- imageio
+- NumPy
+
+### Run
+```
+python src/day16_image_variations_video.py
+```
+
+### Outputs
+- `reports/day16_variations/variation_1.png`
+- `reports/day16_variations/variation_2.png`
+- `reports/day16_variations/promo_clip.mp4`
+
+### Key Learning
+- Image-to-image generation with diffusion models
+- Variation strength control
+- Programmatic video creation via frame blending
+
+### Status
+Implementation created. First run requires internet access to download the model.
+
+---
+
+## Day 17 — Multimodal Product Search and Voice Response
+
+### Objective
+Perform multimodal product search using Gemini (text and image inputs) and generate a spoken reply.
+
+### Main File
+`src/day17_voice_multimodal_search.py`
+
+### Features
+1. Loads up to 10 fashion products with available images from `styles.csv`.
+2. Sends product names and images to Gemini for text-based search ranking.
+3. Performs image-based similarity search comparing the first product to others.
+4. Generates a spoken reply using a Gemini text-to-speech model.
+5. Saves the audio as `reports/day17_voice_reply.wav`.
+
+### Technologies
+- Python
+- Gemini API (generateContent with multimodal inputs)
+- Base64 encoding
+- Python `wave` module
+
+### Configuration
+`.env` file:
+```
+GEMINI_API_KEY=your_key
+GEMINI_MODEL=gemini-3.5-flash-lite
+GEMINI_TTS_MODEL=gemini-3.5-flash-preview-tts
+```
+
+### Run
+```
+python src/day17_voice_multimodal_search.py
+```
+
+### Outputs
+- `reports/day17_voice_reply.wav`
+
+### Key Learning
+- Multimodal (text + image) LLM prompting
+- Product search and ranking with vision models
+- Text-to-speech generation via LLM APIs
+
+### Status
+Implementation created. Requires a valid Gemini API key and network access.
+
+---
+
+## Project Structure
+
+```
+RetailMind/
+├── data/
+│   ├── amazon_polarity/
+│   ├── fashion-product-images-small/
+│   └── WA_Fn-UseC_-Telco-Customer-Churn.csv
+├── models/
+├── notebooks/
+├── outputs/
+├── reports/
+├── src/
+│   ├── day4_ensembles.py ... day17_voice_multimodal_search.py
+│   ├── train.py, predict.py, explore.py
+│   └── ...
+├── daywise_topics.txt
+├── README.MD
+└── requirements.txt
+```
+
+## Setup
+
+```
+pip install -r requirements.txt
+```
+
+For later days, install additional dependencies as needed:
+```
+pip install torch transformers diffusers imageio python-dotenv
+```
+
+## Day 18 — RAG Foundations: Vector DB
+
+### Objective
+Build a searchable knowledge base of products and store policies using embeddings and a vector database. Semantic search is the foundation for grounded assistant answers in later RAG days.
+
+### Main File
+`src/day18_rag_foundations.py`
+
+### Dataset
+- `data/fashion-product-images-small/styles.csv` (product metadata)
+- `data/policies/*.txt` (store policy/FAQ docs)
+
+### Libraries
+- sentence-transformers
+- FAISS
+- LangChain (RecursiveCharacterTextSplitter)
+
+### Features
+1. Collects product metadata from the fashion catalog into text chunks (one per product).
+2. Loads policy/FAQ docs from `data/policies/` and chunks them with LangChain's `RecursiveCharacterTextSplitter` (chunk_size=300, overlap=50).
+3. Embeds all chunks with `all-MiniLM-L6-v2`.
+4. Stores vectors in a FAISS `IndexFlatL2` index with metadata.
+5. Persists the index to `models/day18_vector_store/` (index.faiss + metadata.json).
+6. Tests semantic search with sample queries and prints top-3 results.
+
+### Run
+```
+python src/day18_rag_foundations.py
+```
+
+### Outputs
+- `models/day18_vector_store/index.faiss`
+- `models/day18_vector_store/metadata.json`
+
+### Key Learning
+- Document chunking with size and overlap
+- Embedding generation with sentence-transformers
+- Vector storage and similarity search with FAISS
+- Persisting a vector store for downstream RAG days
+
+### Status
+Implementation created and run successfully.
+
