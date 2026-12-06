@@ -1348,6 +1348,41 @@ python src/day19_rag_grounded_qa.py
 ### Status
 Implementation created. Requires Gemini API key and Day-18 vector store.
 
+## Day 20 — Advanced RAG: Re-rank & Evaluate
+
+### Objective
+Raise answer quality with hybrid retrieval, cross-encoder re-ranking, and measured evaluation.
+
+### Main File
+`src/day20_advanced_rag.py`
+
+### Libraries
+- LangChain
+- rank-bm25 (hybrid keyword search)
+- sentence-transformers (cross-encoder re-ranker)
+
+### Features
+1. Hybrid retrieval: merges BM25 keyword results with FAISS vector results.
+2. Re-ranks merged candidates with a cross-encoder (`ms-marco-MiniLM-L-6-v2`).
+3. Curates a small Q&A evaluation set grounded in the knowledge base.
+4. Measures retrieval hit rate and saves results to `outputs/day20/eval_results.json`.
+
+### Run
+```
+python src/day20_advanced_rag.py
+```
+
+### Outputs
+- `outputs/day20/eval_results.json`
+
+### Key Learning
+- Hybrid search (keyword + vector)
+- Cross-encoder re-ranking
+- Simple RAG evaluation metrics
+
+### Status
+Implementation created. Requires Day-18 vector store.
+
 ## Notes
 - Do not commit datasets, large model weights, or generated files.
 - Keep `.gitignore` exclusions for data and model artifacts.

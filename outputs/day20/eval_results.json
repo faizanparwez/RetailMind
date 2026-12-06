@@ -1,0 +1,32 @@
+[
+  {
+    "question": "What is the return policy?",
+    "expected": "30 days",
+    "hit": true,
+    "top": [
+      "Returns: Unused items can be returned within 30 days with proof of purchase. Refunds are processed within 5-7 business days.",
+      "Product 18469: Reebok Reeplay Men Perfumes. Category: Personal Care, Fragrance. Type: Perfume and Body Mist. Color: White. Season: Spring. Usage: Casual.",
+      "Product 26737: Reebok Men Reesport Deo. Category: Personal Care, Fragrance. Type: Deodorant. Color: Brown. Season: Spring. Usage: Casual."
+    ]
+  },
+  {
+    "question": "How long does shipping take?",
+    "expected": "3-5 business days",
+    "hit": true,
+    "top": [
+      "Shipping: Standard delivery takes 3-5 business days. Express delivery takes 1-2 days. Free shipping on orders over .",
+      "Returns: Unused items can be returned within 30 days with proof of purchase. Refunds are processed within 5-7 business days.",
+      "Product 49075: Deborah 7 Days Long Nail Polish 839. Category: Personal Care, Nails. Type: Nail Polish. Color: Purple. Season: Spring. Usage: NA."
+    ]
+  },
+  {
+    "question": "Free shipping threshold?",
+    "expected": "$50",
+    "hit": false,
+    "top": [
+      "Shipping: Standard delivery takes 3-5 business days. Express delivery takes 1-2 days. Free shipping on orders over .",
+      "Product 38324: Puma Unisex Blue Backpack. Category: Free Items, Free Gifts. Type: Free Gifts. Color: Blue. Season: Summer. Usage: Casual.",
+      "Product 39031: Casio G-SHOCK GD-100WW-7DR. Category: Free Items, Free Gifts. Type: Free Gifts. Color: White. Season: Winter. Usage: Casual."
+    ]
+  }
+]

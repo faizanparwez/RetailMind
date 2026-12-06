@@ -14,4 +14,4 @@ Day 13 - Transformers and BERT Text Intelligence
 Day 14 - LLM Review Summarization and Store Assistant
 Day 15 - Generative AI Marketing Imagery
 Day 16 - Product Image Variations and Promotional Video
-Day 19 - RAG Pipeline: Grounded Q&A
+Day 20 - Advanced RAG: Re-rank & Evaluate
